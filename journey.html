@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F7F5F0">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <title>Perjalanan &amp; Momen Penting · Adnan Sya'ban Mubarok</title>
+    <meta name="description"
+        content="Linimasa proses belajar, eksperimen teknologi, organisasi Jurnalistik, dan pencapaian Adnan Sya'ban Mubarok dari 2022 hingga menuju pendidikan tinggi Informatika.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js" defer></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <a href="#app-content" class="skip-link">Lewati ke konten utama</a>
+
+    <div class="page-transition" id="page-transition" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ===== HEADER & NAVIGATION ===== -->
+    <header class="site-header" id="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo" aria-label="Beranda Adnan Sya'ban Mubarok">
+                <span class="logo-mark" aria-hidden="true"></span>
+                <span>Adnan Sya'ban Mubarok</span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="Navigasi utama">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Beranda</a></li>
+                    <li><a href="journey.html" class="nav-link active" aria-current="page">Perjalanan</a></li>
+                    <li><a href="works.html" class="nav-link">Karya Pilihan</a></li>
+                </ul>
+                <a href="index.html#contact" class="header-cta">
+                    <span>Terhubung</span>
+                    <span class="header-cta-arrow" aria-hidden="true">↗</span>
+                </a>
+            </nav>
+
+            <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Buka menu navigasi"
+                data-open-label="Buka menu navigasi" data-close-label="Tutup menu navigasi"
+                aria-controls="mobile-nav" aria-expanded="false">
+                <span class="line"></span>
+                <span class="line"></span>
+            </button>
+        </div>
+
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi seluler" aria-hidden="true" inert>
+            <ul class="mobile-nav-list">
+                <li><a href="index.html" class="mobile-nav-link">Beranda</a></li>
+                <li><a href="journey.html" class="mobile-nav-link" aria-current="page">Perjalanan</a></li>
+                <li><a href="works.html" class="mobile-nav-link">Karya Pilihan</a></li>
+            </ul>
+            <a href="index.html#contact" class="header-cta mobile-header-cta">
+                <span>Mari Terhubung</span>
+                <span aria-hidden="true">↗</span>
+            </a>
+            <ul class="mobile-social-row" aria-label="Media sosial utama">
+                <li><a href="https://www.tiktok.com/@hx22l" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+                <li><a href="https://github.com/AdnanGorenganKww" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.instagram.com/adnanmubarak123/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="app-content">
+
+        <!-- ===== JOURNEY HERO ===== -->
+        <section class="journey-hero">
+            <div class="container-narrow">
+                <span class="hero-tag stagger-element">
+                    <span class="tag-dot" aria-hidden="true"></span>
+                    The Process · Sebuah Proses
+                </span>
+                <h1 class="journey-title stagger-element">
+                    Perjalanan &amp; <em class="hero-title-accent">Momen Penting.</em>
+                </h1>
+                <p class="body-text journey-intro stagger-element">
+                    Pertumbuhan jarang berjalan dalam garis lurus. Ia terbentuk dari rasa penasaran, eksperimen kecil yang berulang,
+                    kolaborasi di organisasi, hingga kompetisi yang menguji batas pemahaman.
+                </p>
+
+                <div class="journey-meta-strip stagger-element">
+                    <span>2022 · 2026+</span>
+                    <span>SMAN 3 Banjar · XII 3</span>
+                    <span>Road to Informatics Educator</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== JOURNEY TIMELINE ===== -->
+        <section class="timeline-section" id="journey-timeline">
+            <div class="container-narrow">
+                <div class="timeline-wrapper">
+                    <div class="timeline-line" aria-hidden="true">
+                        <div class="timeline-line-progress" id="timeline-progress"></div>
+                    </div>
+
+                    <article class="timeline-item scroll-reveal">
+                        <div class="timeline-dot learning-dot" aria-hidden="true"></div>
+                        <div class="timeline-head">
+                            <span class="timeline-date">2022</span>
+                            <span class="timeline-tag">First Spark</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h2 class="timeline-title">Pertama Kali Mengenal AI &amp; Potensi Teknologi</h2>
+                            <p class="timeline-text">
+                                Semuanya bermula dari ketertarikan pada kecerdasan buatan. Dari sekadar mencoba perangkat baru,
+                                saya mulai melihat bagaimana teknologi mampu memperluas daya cipta manusia dan memecahkan persoalan nyata.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item scroll-reveal" style="transition-delay: 0.06s;">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <div class="timeline-head">
+                            <span class="timeline-date">2023</span>
+                            <span class="timeline-tag">Visual &amp; Code</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h2 class="timeline-title">Menjelajahi Desain Visual &amp; Fondasi Web</h2>
+                            <p class="timeline-text">
+                                Mulai mendalami dunia digital secara lebih terstruktur, dari komposisi grafis, poster, dan logo
+                                hingga menulis baris kode HTML dan CSS pertama. Di sinilah rasa senang mengubah gagasan menjadi karya nyata mulai tumbuh.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item scroll-reveal" style="transition-delay: 0.12s;">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <div class="timeline-head">
+                            <span class="timeline-date">2024</span>
+                            <span class="timeline-tag">Hands-on Craft</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h2 class="timeline-title">Belajar Lewat Proyek Nyata &amp; Jurnalistik</h2>
+                            <p class="timeline-text">
+                                Memperbanyak eksperimen proyek digital dengan Visual Studio Code dan GitHub Pages, sambil aktif
+                                mengembangkan media informasi untuk ekstrakurikuler Jurnalistik SMAN 3 Banjar. Setiap proyek melatih
+                                ketelitian struktur dan kerapian tampilan.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item scroll-reveal" style="transition-delay: 0.18s;">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <div class="timeline-head">
+                            <span class="timeline-date">2025</span>
+                            <span class="timeline-tag">Expanding Horizons</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h2 class="timeline-title">Finalis OSN Kota, Linux &amp; Eksplorasi Sistem</h2>
+                            <p class="timeline-text">
+                                Melangkah ke panggung kompetisi sebagai <strong>Finalis OSN Informatika Tingkat Kota 2025</strong>.
+                                Di tahun yang sama, rasa ingin tahu meluas ke sistem operasi Linux, dasar pemrograman Java,
+                                eksperimen perangkat keras, desain grafis, serta penyuntingan video kreatif.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item timeline-item--gold scroll-reveal" style="transition-delay: 0.24s;">
+                        <div class="timeline-dot gold-dot" aria-hidden="true"></div>
+                        <div class="timeline-head">
+                            <span class="timeline-date">2026</span>
+                            <span class="timeline-tag timeline-tag--gold">Landmark Year</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h2 class="timeline-title">Menemukan Arah, Prestasi &amp; Peran Mentor</h2>
+                            <p class="timeline-text">
+                                Tahun penuh tonggak penting di kelas XII 3 SMAN 3 Banjar: melaju sebagai
+                                <strong>Finalis OSN Informatika Tingkat Provinsi 2026</strong>, meraih
+                                <strong>Juara I Green Restoration Challenge (Desember 2026)</strong>, serta masuk
+                                <strong>Top 10 Lomba Video Konten Literasi Kota Banjar</strong>. Di luar lomba, saya membimbing
+                                junior (seperti Sifa dan Nanas) sebagai mentor senior (<em>aa</em>) Jurnalistik, merancang simulasi jaringan
+                                di Cisco Packet Tracer, terlibat dalam produksi drama Ramayana XII 3 (prajurit &amp; tata suara/efek),
+                                mengembangkan motion graphics berbasis HTML/CSS/JS, serta aktif di esports sekolah dan live streaming Mobile Legends (<em>KING ADNAN</em>).
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item scroll-reveal" style="transition-delay: 0.3s;">
+                        <div class="timeline-dot learning-dot" aria-hidden="true"></div>
+                        <div class="timeline-head">
+                            <span class="timeline-date">Beyond</span>
+                            <span class="timeline-tag">Next Chapter</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h2 class="timeline-title">Menuju Pendidikan Tinggi &amp; Guru Informatika</h2>
+                            <p class="timeline-text">
+                                Fokus berikutnya adalah menembus <strong>Teknik Informatika UNSIL</strong> atau
+                                <strong>Pendidikan Ilmu Komputer / Informatika UPI</strong>. Saya bercita-cita menjadi
+                                <strong>guru Informatika SMA</strong> yang tidak hanya mengajarkan teori, tetapi juga menumbuhkan
+                                budaya bereksperimen, membangun karya nyata, dan berpikir kritis pada siswa.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== JOURNEY CLOSING CARD ===== -->
+        <section class="journey-closing-section">
+            <div class="container-narrow">
+                <div class="journey-closing-card scroll-reveal">
+                    <div class="journey-mini-portrait">
+                        <div class="photo-wrapper photo-wrapper--mini">
+                            <img src="assets/images/Adnan.png" alt="Potret Adnan Sya'ban Mubarok" class="hero-photo" loading="lazy" decoding="async">
+                        </div>
+                    </div>
+                    <div class="journey-closing-copy">
+                        <span class="section-kicker">Continue Exploring · Lanjutkan</span>
+                        <h2>Lihat bagaimana proses ini berubah menjadi karya nyata.</h2>
+                        <p class="body-text">
+                            Jelajahi kumpulan website, eksperimen antarmuka, dan catatan pencapaian yang saya dokumentasikan.
+                        </p>
+                        <div class="journey-closing-actions">
+                            <a href="works.html" class="btn-primary">
+                                <span class="btn-text">Buka Karya Pilihan</span>
+                                <span class="btn-arrow" aria-hidden="true">→</span>
+                            </a>
+                            <a href="index.html#contact" class="btn-secondary">
+                                <span>Terhubung dengan Saya</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="header-container footer-container">
+            <div class="footer-left">
+                <p class="footer-brand">Adnan Sya'ban Mubarok</p>
+                <p class="footer-text">© 2026 · The Person Behind · Banjar, Jawa Barat.</p>
+            </div>
+
+            <div class="footer-right">
+                <ul class="social-links" aria-label="Tautan sosial">
+                    <li>
+                        <a href="https://www.tiktok.com/@hx22l" target="_blank" rel="noopener noreferrer" class="nav-link">
+                            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.1V2h-4.04v13.67a2.9 2.9 0 0 1-2.9 2.9 2.9 2.9 0 1 1 2.9-2.9c0-.24-.03-.47-.08-.69V10.8a6.95 6.95 0 1 0 4.12 6.35V9.94a8.8 8.8 0 0 0 5.15 1.66V7.56c-.48 0-.94-.3-1.38-.87Z" />
+                            </svg>
+                            <span>TikTok</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/AdnanGorenganKww" target="_blank" rel="noopener noreferrer" class="nav-link">
+                            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3.01 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.02.75 2.06v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/adnanmubarak123/" target="_blank" rel="noopener noreferrer" class="nav-link">
+                            <svg class="social-icon social-icon--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="5" />
+                                <circle cx="12" cy="12" r="4" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                            <span>Instagram</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

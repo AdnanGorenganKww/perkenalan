@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F7F5F0">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <title>Adnan Sya'ban Mubarok · The Person Behind</title>
+    <meta name="description"
+        content="Portofolio personal Adnan Sya'ban Mubarok dari Banjar, Jawa Barat. Siswa XII 3 SMAN 3 Banjar, Finalis OSN Informatika Provinsi 2026, Juara I Green Restoration Challenge, pembangun web, dan kreator visual.">
+
+    <!-- Google Fonts: Playfair Display & DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js" defer></script>
+
+    <!-- Stylesheet & Script -->
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <a href="#app-content" class="skip-link">Lewati ke konten utama</a>
+
+    <!-- Page Transition Curtain & Reading Progress -->
+    <div class="page-transition" id="page-transition" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ===== HEADER & NAVIGATION ===== -->
+    <header class="site-header" id="site-header">
+        <div class="header-container">
+            <a href="index.html" class="logo" aria-label="Beranda Adnan Sya'ban Mubarok">
+                <span class="logo-mark" aria-hidden="true"></span>
+                <span>Adnan Sya'ban Mubarok</span>
+            </a>
+
+            <nav class="desktop-nav" aria-label="Navigasi utama">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link active" aria-current="page">Beranda</a></li>
+                    <li><a href="journey.html" class="nav-link">Perjalanan</a></li>
+                    <li><a href="works.html" class="nav-link">Karya Pilihan</a></li>
+                </ul>
+                <a href="#contact" class="header-cta">
+                    <span>Terhubung</span>
+                    <span class="header-cta-arrow" aria-hidden="true">↗</span>
+                </a>
+            </nav>
+
+            <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Buka menu navigasi"
+                data-open-label="Buka menu navigasi" data-close-label="Tutup menu navigasi"
+                aria-controls="mobile-nav" aria-expanded="false">
+                <span class="line"></span>
+                <span class="line"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Overlay -->
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi seluler" aria-hidden="true" inert>
+            <ul class="mobile-nav-list">
+                <li><a href="index.html" class="mobile-nav-link" aria-current="page">Beranda</a></li>
+                <li><a href="journey.html" class="mobile-nav-link">Perjalanan</a></li>
+                <li><a href="works.html" class="mobile-nav-link">Karya Pilihan</a></li>
+            </ul>
+            <a href="#contact" class="header-cta mobile-header-cta">
+                <span>Mari Terhubung</span>
+                <span aria-hidden="true">↗</span>
+            </a>
+            <ul class="mobile-social-row" aria-label="Media sosial utama">
+                <li><a href="https://www.tiktok.com/@hx22l" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+                <li><a href="https://github.com/AdnanGorenganKww" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.instagram.com/adnanmubarak123/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="app-content">
+
+        <!-- ===== HERO SECTION ===== -->
+        <section class="hero-section" id="hero">
+            <div class="hero-container">
+
+                <div class="hero-content">
+                    <span class="hero-tag stagger-element">
+                        <span class="tag-dot" aria-hidden="true"></span>
+                        Informatics · Web &amp; Visual Creator · Banjar
+                    </span>
+
+                    <h1 class="hero-title">
+                        <span class="stagger-element block-line">Halo, saya <em class="hero-title-accent">Adnan.</em></span>
+                        <span class="stagger-element block-line">Merancang web, <em class="hero-title-accent">visual,</em></span>
+                        <span class="stagger-element block-line">dan logika informatika.</span>
+                    </h1>
+
+                    <p class="hero-lead stagger-element">
+                        Siswa kelas XII 3 SMAN 3 Banjar yang memadukan kode, desain editorial, dan produksi video kreatif.
+                        Aktif sebagai mentor senior Jurnalistik sembari mempersiapkan langkah menuju pendidikan tinggi Informatika.
+                    </p>
+
+                    <div class="hero-actions stagger-element">
+                        <a href="works.html" class="btn-primary">
+                            <span class="btn-text">Lihat Karya Pilihan</span>
+                            <span class="btn-arrow" aria-hidden="true">→</span>
+                        </a>
+                        <a href="#contact" class="btn-secondary">
+                            <span>Mari Terhubung</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-socials stagger-element" aria-label="Tautan media sosial utama">
+                        <span class="hero-socials-label">FIND ME ON</span>
+                        <div class="hero-socials-list">
+                            <a href="https://www.tiktok.com/@hx22l" target="_blank" rel="noopener noreferrer" class="social-pill">
+                                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.1V2h-4.04v13.67a2.9 2.9 0 0 1-2.9 2.9 2.9 2.9 0 1 1 2.9-2.9c0-.24-.03-.47-.08-.69V10.8a6.95 6.95 0 1 0 4.12 6.35V9.94a8.8 8.8 0 0 0 5.15 1.66V7.56c-.48 0-.94-.3-1.38-.87Z" />
+                                </svg>
+                                <span>TikTok</span>
+                            </a>
+                            <a href="https://github.com/AdnanGorenganKww" target="_blank" rel="noopener noreferrer" class="social-pill">
+                                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3.01 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.02.75 2.06v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+                                </svg>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://www.instagram.com/adnanmubarak123/" target="_blank" rel="noopener noreferrer" class="social-pill">
+                                <svg class="social-icon social-icon--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                                    <circle cx="12" cy="12" r="4" />
+                                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                                </svg>
+                                <span>Instagram</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-ornament stagger-element" aria-hidden="true">
+                        <span class="hero-ornament-mark"></span>
+                        <span class="hero-ornament-rule"></span>
+                        <span class="hero-ornament-index">EDITION 2026 · 01 / 03</span>
+                    </div>
+                </div>
+
+                <!-- Editorial Portrait Frame -->
+                <div class="hero-visual">
+                    <div class="portrait-stage blur-element">
+                        <div class="portrait-frame-offset" data-parallax="10" aria-hidden="true"></div>
+                        <span class="portrait-corner portrait-corner--tl" aria-hidden="true"></span>
+                        <span class="portrait-corner portrait-corner--br" aria-hidden="true"></span>
+                        <div class="photo-wrapper">
+                            <img src="assets/images/Adnan.png" alt="Potret Adnan Sya'ban Mubarok" class="hero-photo"
+                                fetchpriority="high" decoding="async">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Concrete Highlights Strip -->
+            <div class="hero-proof-wrap">
+                <ul class="hero-proof-list stagger-element" aria-label="Sorotan pencapaian utama">
+                    <li class="hero-proof-item">
+                        <span class="proof-index">01</span>
+                        <div>
+                            <strong class="proof-title">Juara I Green Restoration Challenge</strong>
+                            <span class="proof-meta">Desember 2026 · Video Kreatif</span>
+                        </div>
+                    </li>
+                    <li class="hero-proof-item">
+                        <span class="proof-index">02</span>
+                        <div>
+                            <strong class="proof-title">Finalis OSN Informatika Provinsi</strong>
+                            <span class="proof-meta">2026 · Sebelumnya Finalis Kota 2025</span>
+                        </div>
+                    </li>
+                    <li class="hero-proof-item">
+                        <span class="proof-index">03</span>
+                        <div>
+                            <strong class="proof-title">Mentor Senior Jurnalistik</strong>
+                            <span class="proof-meta">SMAN 3 Banjar · Web &amp; Publikasi</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== ABOUT & EDITORIAL FACTS ===== -->
+        <section class="intro-section" id="about">
+            <div class="container-narrow">
+                <span class="section-kicker scroll-reveal">About · Profil Singkat</span>
+                <p class="lead-text scroll-reveal" style="transition-delay: 0.08s;">
+                    Berawal dari rasa ingin tahu tentang cara kerja sistem di balik layar, saya tumbuh dengan kebiasaan
+                    membongkar ide, merakit solusi digital, lalu menyajikannya dalam visual yang berkarakter.
+                </p>
+                <p class="body-text scroll-reveal" style="transition-delay: 0.14s;">
+                    Sehari-hari saya membagi waktu antara belajar di kelas XII 3 SMAN 3 Banjar, membimbing adik tingkat
+                    seperti Sifa dan Nanas sebagai senior (<em>aa</em>) di Jurnalistik, merancang website statis di GitHub Pages,
+                    hingga mengedit video vertikal serta motion graphics berbasis HTML, CSS, dan JavaScript. Di luar kode dan desain,
+                    saya juga aktif di tim esports sekolah serta mengelola siaran langsung Mobile Legends sebagai
+                    <strong>KING ADNAN</strong> melalui TikTok Live Studio.
+                </p>
+
+                <dl class="fact-strip scroll-reveal" style="transition-delay: 0.2s;">
+                    <div class="fact-item">
+                        <dt>Domisili · Base</dt>
+                        <dd>Banjar, Jawa Barat, Indonesia</dd>
+                    </div>
+                    <div class="fact-item">
+                        <dt>Pendidikan · Current</dt>
+                        <dd>Kelas XII 3, SMAN 3 Banjar</dd>
+                    </div>
+                    <div class="fact-item">
+                        <dt>Arah Akademik · Next Goal</dt>
+                        <dd>Teknik Informatika UNSIL / Pendidikan Informatika UPI</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- ===== CURRENTLY EXPLORING (THE NOW) ===== -->
+        <section class="now-section" id="the-now">
+            <div class="container-narrow">
+                <div class="now-card scroll-reveal">
+                    <div class="now-header">
+                        <div class="now-badge">
+                            <span class="pulse-dot" aria-hidden="true"></span>
+                            <span>Currently · Dalam Proses</span>
+                        </div>
+                        <span class="now-stamp" aria-hidden="true">Q4 · 2026</span>
+                    </div>
+                    <h2 class="now-title">Fokus &amp; Arah yang Sedang Dibangun</h2>
+                    <p class="now-text">
+                        Saya sedang mematangkan persiapan seleksi perguruan tinggi menuju <strong>Teknik Informatika UNSIL</strong>
+                        atau <strong>Pendidikan Ilmu Komputer / Informatika UPI</strong>, dengan cita-cita jangka panjang menjadi
+                        <strong>guru Informatika SMA</strong> yang bisa menjembatani logika teknis dengan praktik kreatif.
+                        Di waktu yang sama, saya terus memperdalam HTML, CSS, Java, simulasi jaringan di Cisco Packet Tracer,
+                        serta eksperimen Linux dan optimasi perangkat keras di Lenovo ThinkPad L15 AMD (16GB dual-channel DDR4 &amp; external SSD).
+                    </p>
+                    <ul class="focus-chips" aria-label="Topik fokus saat ini">
+                        <li>Web &amp; GitHub Pages</li>
+                        <li>Logika Informatika &amp; Java</li>
+                        <li>HTML/CSS/JS Motion Graphics</li>
+                        <li>Cisco Packet Tracer &amp; Linux</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CORE DISCIPLINES ===== -->
+        <section class="curiosity-section" id="curiosity">
+            <div class="container-narrow">
+                <div class="section-head-inline scroll-reveal">
+                    <div>
+                        <span class="section-kicker">Core Disciplines · Kapasitas</span>
+                        <h2 class="section-title">Bidang Keahlian &amp; Workflow</h2>
+                    </div>
+                    <p class="section-head-note">Perpaduan fondasi teknis informatika, kepekaan visual, dan pengalaman kolaborasi nyata.</p>
+                </div>
+
+                <div class="curiosity-grid">
+                    <article class="curiosity-card scroll-reveal">
+                        <div class="card-meta">
+                            <span class="card-index">01</span>
+                            <span class="card-tag">Web Craft</span>
+                        </div>
+                        <div class="card-accent-line" aria-hidden="true"></div>
+                        <h3 class="card-title">Pengembangan Web &amp; GitHub Pages</h3>
+                        <p class="card-text">
+                            Membangun situs web statis dan interaktif menggunakan HTML, CSS, serta JavaScript lewat Visual Studio Code dan GitHub Pages.
+                            Berfokus pada tata letak editorial yang bersih, responsif, dan terasa hidup lewat transisi yang terukur.
+                        </p>
+                    </article>
+
+                    <article class="curiosity-card scroll-reveal" style="transition-delay: 0.08s;">
+                        <div class="card-meta">
+                            <span class="card-index">02</span>
+                            <span class="card-tag">Informatics &amp; Lab</span>
+                        </div>
+                        <div class="card-accent-line" aria-hidden="true"></div>
+                        <h3 class="card-title">Logika Pemrograman, Jaringan &amp; Sistem</h3>
+                        <p class="card-text">
+                            Terlatih melalui ajang OSN Informatika hingga tingkat provinsi, menguasai dasar Java, merancang topologi jaringan
+                            di Cisco Packet Tracer, serta gemar mengulik lingkungan Windows 11, Linux, dan konfigurasi perangkat keras.
+                        </p>
+                    </article>
+
+                    <article class="curiosity-card scroll-reveal" style="transition-delay: 0.16s;">
+                        <div class="card-meta">
+                            <span class="card-index">03</span>
+                            <span class="card-tag">Visual &amp; Motion</span>
+                        </div>
+                        <div class="card-accent-line" aria-hidden="true"></div>
+                        <h3 class="card-title">Desain Grafis, Video Vertikal &amp; Motion</h3>
+                        <p class="card-text">
+                            Mengerjakan poster, logo, penyuntingan video vertikal di CapCut Desktop, hingga merakit sendiri motion graphics
+                            dan overlay berbasis HTML/CSS/JS agar gaya visual tetap tajam dan punya ciri khas.
+                        </p>
+                    </article>
+
+                    <article class="curiosity-card scroll-reveal" style="transition-delay: 0.24s;">
+                        <div class="card-meta">
+                            <span class="card-index">04</span>
+                            <span class="card-tag">Community &amp; Live</span>
+                        </div>
+                        <div class="card-accent-line" aria-hidden="true"></div>
+                        <h3 class="card-title">Mentoring Jurnalistik, Esports &amp; Broadcast</h3>
+                        <p class="card-text">
+                            Membimbing anggota baru di Jurnalistik SMAN 3 Banjar, berkontribusi dalam produksi panggung drama Ramayana XII 3,
+                            aktif di tim esports sekolah, serta menjalankan live streaming Mobile Legends (<em>KING ADNAN</em>) dan bermain Genshin Impact di sela riset.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT & SOCIAL HUB ===== -->
+        <section class="forward-section" id="contact">
+            <div class="container-narrow">
+                <div class="contact-panel scroll-reveal">
+                    <span class="section-kicker">Connect · Mari Terhubung</span>
+                    <h2 class="section-title contact-title">Terbuka untuk kolaborasi, diskusi, dan proyek baru.</h2>
+                    <p class="body-text contact-copy">
+                        Baik untuk membahas pengembangan web, desain dan video kreatif, dunia Informatika, maupun kolaborasi kegiatan sekolah dan komunitas,
+                        saya selalu senang menyambut percakapan baru.
+                    </p>
+
+                    <div class="cta-wrapper">
+                        <a href="journey.html" class="btn-secondary">
+                            <span>Baca Perjalanan Lengkap</span>
+                        </a>
+                    </div>
+
+                    <div class="social-hub-grid" aria-label="Kanal media sosial utama">
+                        <a href="https://www.tiktok.com/@hx22l" target="_blank" rel="noopener noreferrer" class="social-hub-card">
+                            <div class="social-hub-top">
+                                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.1V2h-4.04v13.67a2.9 2.9 0 0 1-2.9 2.9 2.9 2.9 0 1 1 2.9-2.9c0-.24-.03-.47-.08-.69V10.8a6.95 6.95 0 1 0 4.12 6.35V9.94a8.8 8.8 0 0 0 5.15 1.66V7.56c-.48 0-.94-.3-1.38-.87Z" />
+                                </svg>
+                                <span class="social-hub-arrow" aria-hidden="true">↗</span>
+                            </div>
+                            <strong class="social-hub-name">TikTok</strong>
+                            <span class="social-hub-handle">@hx22l · Video &amp; Live Gaming</span>
+                        </a>
+
+                        <a href="https://github.com/AdnanGorenganKww" target="_blank" rel="noopener noreferrer" class="social-hub-card">
+                            <div class="social-hub-top">
+                                <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3.01 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.02.75 2.06v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+                                </svg>
+                                <span class="social-hub-arrow" aria-hidden="true">↗</span>
+                            </div>
+                            <strong class="social-hub-name">GitHub</strong>
+                            <span class="social-hub-handle">@AdnanGorenganKww · Kode &amp; Web</span>
+                        </a>
+
+                        <a href="https://www.instagram.com/adnanmubarak123/" target="_blank" rel="noopener noreferrer" class="social-hub-card">
+                            <div class="social-hub-top">
+                                <svg class="social-icon social-icon--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                                    <circle cx="12" cy="12" r="4" />
+                                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                                </svg>
+                                <span class="social-hub-arrow" aria-hidden="true">↗</span>
+                            </div>
+                            <strong class="social-hub-name">Instagram</strong>
+                            <span class="social-hub-handle">@adnanmubarak123 · Visual &amp; Jurnal</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="header-container footer-container">
+            <div class="footer-left">
+                <p class="footer-brand">Adnan Sya'ban Mubarok</p>
+                <p class="footer-text">© 2026 · The Person Behind · Banjar, Jawa Barat.</p>
+            </div>
+
+            <div class="footer-right">
+                <ul class="social-links" aria-label="Tautan sosial">
+                    <li>
+                        <a href="https://www.tiktok.com/@hx22l" target="_blank" rel="noopener noreferrer" class="nav-link">
+                            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.1V2h-4.04v13.67a2.9 2.9 0 0 1-2.9 2.9 2.9 2.9 0 1 1 2.9-2.9c0-.24-.03-.47-.08-.69V10.8a6.95 6.95 0 1 0 4.12 6.35V9.94a8.8 8.8 0 0 0 5.15 1.66V7.56c-.48 0-.94-.3-1.38-.87Z" />
+                            </svg>
+                            <span>TikTok</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/AdnanGorenganKww" target="_blank" rel="noopener noreferrer" class="nav-link">
+                            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.04-1.15 3.04-1.15.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3.01 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.02.75 2.06v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+                            </svg>
+                            <span>GitHub</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/adnanmubarak123/" target="_blank" rel="noopener noreferrer" class="nav-link">
+                            <svg class="social-icon social-icon--outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="3" y="3" width="18" height="18" rx="5" />
+                                <circle cx="12" cy="12" r="4" />
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                            </svg>
+                            <span>Instagram</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
