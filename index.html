@@ -8,7 +8,7 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <title>Adnan Sya'ban Mubarok · The Person Behind</title>
     <meta name="description"
-        content="Portofolio personal Adnan Sya'ban Mubarok dari Banjar, Jawa Barat. Siswa XII 3 SMAN 3 Banjar, Finalis OSN Informatika Provinsi 2026, Juara I Green Restoration Challenge, pembangun web, dan kreator visual.">
+        content="Portofolio personal Adnan Sya'ban Mubarok dari Banjar, Jawa Barat. Siswa SMAN 3 Banjar, Finalis OSN Informatika Provinsi 2026, Juara I Green Restoration Challenge, pembangun web, dan kreator visual.">
 
     <!-- Google Fonts: Playfair Display & DM Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,12 +25,55 @@
     <script src="js/script.js" defer></script>
 </head>
 
-<body>
+<body data-atmo-scene="home">
     <a href="#app-content" class="skip-link">Lewati ke konten utama</a>
 
     <!-- Page Transition Curtain & Reading Progress -->
     <div class="page-transition" id="page-transition" aria-hidden="true"></div>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ===== ATMOSPHERIC DEPTH PARALLAX STAGE (HOME) ===== -->
+    <div class="atmo-stage" aria-hidden="true">
+        <div class="atmo-layer atmo-layer--sky">
+            <div class="atmo-wash atmo-wash--morning" data-atmo-depth="0" data-atmo-phase="morning"></div>
+            <div class="atmo-wash atmo-wash--dusk" data-atmo-depth="0" data-atmo-phase="dusk"></div>
+        </div>
+        <div class="atmo-layer atmo-layer--far">
+            <div class="atmo-item atmo-arc-far" data-atmo-depth="0.14" data-atmo-drift-x="-22" data-atmo-drift-y="-48" data-atmo-rotate="-1.2" data-atmo-scale="0.02" data-atmo-vel-dir="-1">
+                <svg class="atmo-svg" viewBox="0 0 600 600" fill="none"><circle cx="300" cy="300" r="260" stroke="var(--atmo-far-line)" stroke-width="1.2"/><circle cx="300" cy="300" r="196" stroke="var(--atmo-far-line)" stroke-width="1" stroke-dasharray="6 10"/><path d="M84 300H516M300 84V516" stroke="var(--atmo-far-line)" stroke-width="0.9" opacity="0.55"/></svg>
+            </div>
+            <div class="atmo-item atmo-horizon-far" data-atmo-depth="0.18" data-atmo-drift-x="24" data-atmo-drift-y="-60" data-atmo-rotate="0.5" data-atmo-scale="0.03" data-atmo-vel-dir="1">
+                <svg class="atmo-svg" viewBox="0 0 1440 360" preserveAspectRatio="none" fill="none"><path d="M0 245C190 175 340 120 540 165C740 210 910 95 1140 128C1280 148 1375 182 1440 164V360H0V245Z" fill="var(--atmo-far-fill)"/><path d="M0 245C190 175 340 120 540 165C740 210 910 95 1140 128C1280 148 1375 182 1440 164" stroke="var(--atmo-far-line)" stroke-width="1.5"/></svg>
+            </div>
+            <div class="atmo-item atmo-horizon-warm" data-atmo-depth="0.22" data-atmo-drift-x="-20" data-atmo-drift-y="-68" data-atmo-rotate="-0.6" data-atmo-scale="0.03" data-atmo-vel-dir="-1">
+                <svg class="atmo-svg" viewBox="0 0 1440 300" preserveAspectRatio="none" fill="none"><path d="M0 198C220 228 430 128 690 156C950 184 1140 105 1440 142V300H0V198Z" fill="var(--atmo-far-warm)"/></svg>
+            </div>
+        </div>
+        <div class="atmo-layer atmo-layer--mid">
+            <div class="atmo-item atmo-flank-left atmo-mobile-hide" data-atmo-depth="0.34" data-atmo-drift-x="32" data-atmo-drift-y="-118" data-atmo-rotate="2.2" data-atmo-scale="0.03" data-atmo-vel-dir="1">
+                <svg class="atmo-svg" viewBox="0 0 300 500" fill="none"><path d="M0 92C0 41 41 0 92 0H176C228 0 264 44 258 98L228 418C223 464 184 500 138 500H0V92Z" fill="var(--atmo-mid-sage)"/><path d="M24 140C96 120 164 150 232 214" stroke="var(--atmo-mid-teal)" stroke-width="1.4" opacity="0.5"/></svg>
+            </div>
+            <div class="atmo-item atmo-flank-right atmo-mobile-hide" data-atmo-depth="0.38" data-atmo-drift-x="-36" data-atmo-drift-y="-136" data-atmo-rotate="-2.4" data-atmo-scale="0.03" data-atmo-vel-dir="-1">
+                <svg class="atmo-svg" viewBox="0 0 300 500" fill="none"><path d="M52 132C52 59 111 0 184 0H300V458H114C78 458 52 428 52 392V132Z" fill="var(--atmo-mid-teal)"/><circle cx="136" cy="140" r="64" stroke="var(--atmo-mid-ochre)" stroke-width="1.4" opacity="0.65"/></svg>
+            </div>
+            <div class="atmo-item atmo-flank-low-left atmo-mobile-hide" data-atmo-depth="0.4" data-atmo-drift-x="28" data-atmo-drift-y="-126" data-atmo-rotate="1.8" data-atmo-scale="0.02" data-atmo-vel-dir="1">
+                <svg class="atmo-svg" viewBox="0 0 420 250" fill="none"><path d="M0 250V78C92 48 188 70 270 128C324 166 376 196 420 212V250H0Z" fill="var(--atmo-mid-ochre)"/></svg>
+            </div>
+        </div>
+        <div class="atmo-layer atmo-layer--near">
+            <div class="atmo-item atmo-reticle atmo-mobile-hide" data-atmo-depth="0.56" data-atmo-drift-x="36" data-atmo-drift-y="-175" data-atmo-rotate="4.2" data-atmo-scale="0.02" data-atmo-vel-dir="1">
+                <svg class="atmo-svg" viewBox="0 0 68 68" fill="none"><circle cx="34" cy="34" r="24" stroke="var(--atmo-near-ink)" stroke-width="1.1"/><path d="M34 4V16M34 52V64M4 34H16M52 34H64" stroke="var(--atmo-near-ink)" stroke-width="1.2"/><circle cx="34" cy="34" r="3" fill="var(--atmo-near-amber)"/></svg>
+            </div>
+            <div class="atmo-item atmo-shard-top-right atmo-mobile-hide" data-atmo-depth="0.62" data-atmo-drift-x="-48" data-atmo-drift-y="-196" data-atmo-rotate="-4" data-atmo-scale="0.04" data-atmo-vel-dir="-1">
+                <svg class="atmo-svg" viewBox="0 0 180 210" fill="none"><path d="M180 12C112 24 58 76 34 148L180 198V12Z" fill="var(--atmo-near-pine)"/><path d="M44 134L172 34" stroke="var(--atmo-near-amber)" stroke-width="1.6"/></svg>
+            </div>
+            <div class="atmo-item atmo-shard-mid-left atmo-mobile-hide" data-atmo-depth="0.6" data-atmo-drift-x="44" data-atmo-drift-y="-188" data-atmo-rotate="3.6" data-atmo-scale="0.03" data-atmo-vel-dir="1">
+                <svg class="atmo-svg" viewBox="0 0 160 210" fill="none"><path d="M0 16L116 74C138 85 144 114 128 134L66 206H0V16Z" fill="var(--atmo-near-terracotta)"/><circle cx="88" cy="112" r="18" stroke="var(--atmo-near-ink)" stroke-width="1.3" opacity="0.7"/></svg>
+            </div>
+            <div class="atmo-item atmo-shard-bottom-left" data-atmo-depth="0.68" data-atmo-drift-x="52" data-atmo-drift-y="-214" data-atmo-rotate="3.2" data-atmo-scale="0.04" data-atmo-vel-dir="1"><svg class="atmo-svg" viewBox="0 0 240 180" fill="none"><path d="M0 180V54C64 56 124 88 176 136L220 180H0Z" fill="var(--atmo-near-pine)"/></svg></div>
+            <div class="atmo-item atmo-shard-bottom-right" data-atmo-depth="0.72" data-atmo-drift-x="-54" data-atmo-drift-y="-224" data-atmo-rotate="-3.8" data-atmo-scale="0.04" data-atmo-vel-dir="-1"><svg class="atmo-svg" viewBox="0 0 240 180" fill="none"><path d="M240 180V34L104 122C80 138 66 158 58 180H240Z" fill="var(--atmo-near-terracotta)"/><path d="M88 164L228 62" stroke="var(--atmo-near-amber)" stroke-width="1.5"/></svg></div>
+        </div>
+    </div>
 
     <!-- ===== HEADER & NAVIGATION ===== -->
     <header class="site-header" id="site-header">
@@ -98,7 +141,7 @@
                     </h1>
 
                     <p class="hero-lead stagger-element">
-                        Siswa kelas XII 3 SMAN 3 Banjar yang memadukan kode, desain editorial, dan produksi video kreatif.
+                        Siswa SMAN 3 Banjar yang memadukan kode, desain editorial, dan produksi video kreatif.
                         Aktif sebagai mentor senior Jurnalistik sembari mempersiapkan langkah menuju pendidikan tinggi Informatika.
                     </p>
 
@@ -148,7 +191,7 @@
                 <!-- Editorial Portrait Frame -->
                 <div class="hero-visual">
                     <div class="portrait-stage blur-element">
-                        <div class="portrait-frame-offset" data-parallax="10" aria-hidden="true"></div>
+                        <div class="portrait-frame-offset" data-parallax="12" data-parallax-rotate="-0.8" aria-hidden="true"></div>
                         <span class="portrait-corner portrait-corner--tl" aria-hidden="true"></span>
                         <span class="portrait-corner portrait-corner--br" aria-hidden="true"></span>
                         <div class="photo-wrapper">
@@ -197,11 +240,10 @@
                     membongkar ide, merakit solusi digital, lalu menyajikannya dalam visual yang berkarakter.
                 </p>
                 <p class="body-text scroll-reveal" style="transition-delay: 0.14s;">
-                    Sehari-hari saya membagi waktu antara belajar di kelas XII 3 SMAN 3 Banjar, membimbing adik tingkat
-                    seperti Sifa dan Nanas sebagai senior (<em>aa</em>) di Jurnalistik, merancang website statis di GitHub Pages,
-                    hingga mengedit video vertikal serta motion graphics berbasis HTML, CSS, dan JavaScript. Di luar kode dan desain,
-                    saya juga aktif di tim esports sekolah serta mengelola siaran langsung Mobile Legends sebagai
-                    <strong>KING ADNAN</strong> melalui TikTok Live Studio.
+                    Sehari-hari saya membagi waktu antara belajar di SMAN 3 Banjar, membimbing anggota baru sebagai mentor senior
+                    di ekstrakurikuler Jurnalistik, merancang website statis di GitHub Pages, hingga mengedit video vertikal serta
+                    motion graphics berbasis HTML, CSS, dan JavaScript. Di luar kode dan desain, saya juga aktif di tim esports
+                    sekolah serta mengelola produksi siaran langsung digital melalui TikTok Live Studio.
                 </p>
 
                 <dl class="fact-strip scroll-reveal" style="transition-delay: 0.2s;">
@@ -211,11 +253,11 @@
                     </div>
                     <div class="fact-item">
                         <dt>Pendidikan · Current</dt>
-                        <dd>Kelas XII 3, SMAN 3 Banjar</dd>
+                        <dd>Siswa Tingkat Akhir, SMAN 3 Banjar</dd>
                     </div>
                     <div class="fact-item">
                         <dt>Arah Akademik · Next Goal</dt>
-                        <dd>Teknik Informatika UNSIL / Pendidikan Informatika UPI</dd>
+                        <dd>Pendidikan Ilmu Komputer UPI (Utama) · Teknik Informatika UNSIL</dd>
                     </div>
                 </dl>
             </div>
@@ -234,11 +276,11 @@
                     </div>
                     <h2 class="now-title">Fokus &amp; Arah yang Sedang Dibangun</h2>
                     <p class="now-text">
-                        Saya sedang mematangkan persiapan seleksi perguruan tinggi menuju <strong>Teknik Informatika UNSIL</strong>
-                        atau <strong>Pendidikan Ilmu Komputer / Informatika UPI</strong>, dengan cita-cita jangka panjang menjadi
+                        Saya sedang mematangkan persiapan seleksi perguruan tinggi dengan target utama <strong>Pendidikan Ilmu Komputer UPI</strong>,
+                        serta <strong>Teknik Informatika UNSIL</strong> sebagai pilihan strategis kedua—sejalan dengan cita-cita jangka panjang menjadi
                         <strong>guru Informatika SMA</strong> yang bisa menjembatani logika teknis dengan praktik kreatif.
                         Di waktu yang sama, saya terus memperdalam HTML, CSS, Java, simulasi jaringan di Cisco Packet Tracer,
-                        serta eksperimen Linux dan optimasi perangkat keras di Lenovo ThinkPad L15 AMD (16GB dual-channel DDR4 &amp; external SSD).
+                        serta eksperimen sistem operasi Linux dan optimasi perangkat keras.
                     </p>
                     <ul class="focus-chips" aria-label="Topik fokus saat ini">
                         <li>Web &amp; GitHub Pages</li>
@@ -309,8 +351,8 @@
                         <div class="card-accent-line" aria-hidden="true"></div>
                         <h3 class="card-title">Mentoring Jurnalistik, Esports &amp; Broadcast</h3>
                         <p class="card-text">
-                            Membimbing anggota baru di Jurnalistik SMAN 3 Banjar, berkontribusi dalam produksi panggung drama Ramayana XII 3,
-                            aktif di tim esports sekolah, serta menjalankan live streaming Mobile Legends (<em>KING ADNAN</em>) dan bermain Genshin Impact di sela riset.
+                            Membimbing anggota baru di Jurnalistik SMAN 3 Banjar, berkontribusi dalam tata suara dan produksi panggung
+                            pementasan teater sekolah, aktif di tim esports sekolah, serta mengelola siaran langsung digital secara mandiri.
                         </p>
                     </article>
                 </div>
@@ -343,7 +385,7 @@
                                 <span class="social-hub-arrow" aria-hidden="true">↗</span>
                             </div>
                             <strong class="social-hub-name">TikTok</strong>
-                            <span class="social-hub-handle">@hx22l · Video &amp; Live Gaming</span>
+                            <span class="social-hub-handle">@hx22l · Video &amp; Konten Kreatif</span>
                         </a>
 
                         <a href="https://github.com/AdnanGorenganKww" target="_blank" rel="noopener noreferrer" class="social-hub-card">

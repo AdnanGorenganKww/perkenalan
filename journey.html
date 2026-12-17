@@ -21,11 +21,33 @@
     <script src="js/script.js" defer></script>
 </head>
 
-<body>
+<body data-atmo-scene="journey">
     <a href="#app-content" class="skip-link">Lewati ke konten utama</a>
 
     <div class="page-transition" id="page-transition" aria-hidden="true"></div>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ===== ATMOSPHERIC DEPTH PARALLAX STAGE (JOURNEY) ===== -->
+    <div class="atmo-stage" aria-hidden="true">
+        <div class="atmo-layer atmo-layer--sky"><div class="atmo-wash atmo-wash--morning" data-atmo-depth="0" data-atmo-phase="morning"></div><div class="atmo-wash atmo-wash--dusk" data-atmo-depth="0" data-atmo-phase="dusk"></div></div>
+        <div class="atmo-layer atmo-layer--far">
+            <div class="atmo-item atmo-arc-far" data-atmo-depth="0.14" data-atmo-drift-x="-24" data-atmo-drift-y="-52" data-atmo-rotate="1.2" data-atmo-scale="0.02" data-atmo-vel-dir="-1"><svg class="atmo-svg" viewBox="0 0 600 600" fill="none"><circle cx="300" cy="300" r="250" stroke="var(--atmo-far-line)" stroke-width="1.2" stroke-dasharray="10 8"/><ellipse cx="300" cy="300" rx="145" ry="250" stroke="var(--atmo-far-line)" stroke-width="1"/><path d="M50 300H550" stroke="var(--atmo-far-line)" stroke-width="0.9" opacity="0.6"/></svg></div>
+            <div class="atmo-item atmo-horizon-far" data-atmo-depth="0.18" data-atmo-drift-x="22" data-atmo-drift-y="-62" data-atmo-rotate="-0.4" data-atmo-scale="0.03" data-atmo-vel-dir="1"><svg class="atmo-svg" viewBox="0 0 1440 360" preserveAspectRatio="none" fill="none"><path d="M0 280C240 246 420 218 660 186C910 152 1150 102 1440 76V360H0V280Z" fill="var(--atmo-far-fill)"/><path d="M0 280C240 246 420 218 660 186C910 152 1150 102 1440 76" stroke="var(--atmo-far-line)" stroke-width="1.5"/></svg></div>
+            <div class="atmo-item atmo-horizon-warm" data-atmo-depth="0.22" data-atmo-drift-x="-22" data-atmo-drift-y="-68" data-atmo-rotate="0.5" data-atmo-scale="0.03" data-atmo-vel-dir="-1"><svg class="atmo-svg" viewBox="0 0 1440 300" preserveAspectRatio="none" fill="none"><path d="M0 232C280 182 520 220 790 174C1040 132 1240 112 1440 122V300H0V232Z" fill="var(--atmo-far-warm)"/></svg></div>
+        </div>
+        <div class="atmo-layer atmo-layer--mid">
+            <div class="atmo-item atmo-flank-left atmo-mobile-hide" data-atmo-depth="0.34" data-atmo-drift-x="30" data-atmo-drift-y="-124" data-atmo-rotate="2" data-atmo-scale="0.03" data-atmo-vel-dir="1"><svg class="atmo-svg" viewBox="0 0 300 500" fill="none"><path d="M0 40H148L226 168L178 460H0V40Z" fill="var(--atmo-mid-sage)"/><path d="M0 190H188M0 278H164" stroke="var(--atmo-mid-teal)" stroke-width="1.2" opacity="0.55"/></svg></div>
+            <div class="atmo-item atmo-flank-right atmo-mobile-hide" data-atmo-depth="0.38" data-atmo-drift-x="-34" data-atmo-drift-y="-142" data-atmo-rotate="-2.5" data-atmo-scale="0.03" data-atmo-vel-dir="-1"><svg class="atmo-svg" viewBox="0 0 300 500" fill="none"><path d="M104 28C154 28 218 8 300 0V470H68C48 394 58 278 88 184C100 146 82 28 104 28Z" fill="var(--atmo-mid-teal)"/><path d="M98 118C164 148 228 134 292 104" stroke="var(--atmo-mid-ochre)" stroke-width="1.5" opacity="0.7"/></svg></div>
+            <div class="atmo-item atmo-flank-low-right atmo-mobile-hide" data-atmo-depth="0.4" data-atmo-drift-x="-28" data-atmo-drift-y="-128" data-atmo-rotate="-1.9" data-atmo-scale="0.02" data-atmo-vel-dir="-1"><svg class="atmo-svg" viewBox="0 0 420 250" fill="none"><path d="M420 250V58C312 68 214 114 128 176C86 206 44 228 0 242V250H420Z" fill="var(--atmo-mid-ochre)"/></svg></div>
+        </div>
+        <div class="atmo-layer atmo-layer--near">
+            <div class="atmo-item atmo-reticle atmo-mobile-hide" data-atmo-depth="0.55" data-atmo-drift-x="34" data-atmo-drift-y="-178" data-atmo-rotate="-3.8" data-atmo-scale="0.02" data-atmo-vel-dir="1"><svg class="atmo-svg" viewBox="0 0 68 68" fill="none"><path d="M34 8L58 34L34 60L10 34L34 8Z" stroke="var(--atmo-near-ink)" stroke-width="1.2"/><circle cx="34" cy="34" r="4" fill="var(--atmo-near-amber)"/></svg></div>
+            <div class="atmo-item atmo-shard-top-right atmo-mobile-hide" data-atmo-depth="0.62" data-atmo-drift-x="-46" data-atmo-drift-y="-198" data-atmo-rotate="-3.6" data-atmo-scale="0.04" data-atmo-vel-dir="-1"><svg class="atmo-svg" viewBox="0 0 180 210" fill="none"><path d="M180 0L46 112L108 202L180 174V0Z" fill="var(--atmo-near-pine)"/><path d="M62 118L174 28" stroke="var(--atmo-near-amber)" stroke-width="1.5"/></svg></div>
+            <div class="atmo-item atmo-shard-mid-left atmo-mobile-hide" data-atmo-depth="0.6" data-atmo-drift-x="42" data-atmo-drift-y="-186" data-atmo-rotate="3.8" data-atmo-scale="0.03" data-atmo-vel-dir="1"><svg class="atmo-svg" viewBox="0 0 160 210" fill="none"><path d="M0 32L126 105L0 188V32Z" fill="var(--atmo-near-terracotta)"/><path d="M0 105H92" stroke="var(--atmo-near-ink)" stroke-width="1.3" opacity="0.7"/></svg></div>
+            <div class="atmo-item atmo-shard-bottom-left" data-atmo-depth="0.68" data-atmo-drift-x="50" data-atmo-drift-y="-212" data-atmo-rotate="3.4" data-atmo-scale="0.04" data-atmo-vel-dir="1"><svg class="atmo-svg" viewBox="0 0 240 180" fill="none"><path d="M0 180V44L142 114L206 180H0Z" fill="var(--atmo-near-pine)"/></svg></div>
+            <div class="atmo-item atmo-shard-bottom-right" data-atmo-depth="0.72" data-atmo-drift-x="-52" data-atmo-drift-y="-220" data-atmo-rotate="-4" data-atmo-scale="0.04" data-atmo-vel-dir="-1"><svg class="atmo-svg" viewBox="0 0 240 180" fill="none"><path d="M240 180V50C172 64 114 108 72 180H240Z" fill="var(--atmo-near-terracotta)"/></svg></div>
+        </div>
+    </div>
 
     <!-- ===== HEADER & NAVIGATION ===== -->
     <header class="site-header" id="site-header">
@@ -92,7 +114,7 @@
 
                 <div class="journey-meta-strip stagger-element">
                     <span>2022 · 2026+</span>
-                    <span>SMAN 3 Banjar · XII 3</span>
+                    <span>SMAN 3 Banjar</span>
                     <span>Road to Informatics Educator</span>
                 </div>
             </div>
@@ -177,13 +199,13 @@
                         <div class="timeline-content">
                             <h2 class="timeline-title">Menemukan Arah, Prestasi &amp; Peran Mentor</h2>
                             <p class="timeline-text">
-                                Tahun penuh tonggak penting di kelas XII 3 SMAN 3 Banjar: melaju sebagai
+                                Tahun penuh tonggak penting di SMAN 3 Banjar: melaju sebagai
                                 <strong>Finalis OSN Informatika Tingkat Provinsi 2026</strong>, meraih
                                 <strong>Juara I Green Restoration Challenge (Desember 2026)</strong>, serta masuk
-                                <strong>Top 10 Lomba Video Konten Literasi Kota Banjar</strong>. Di luar lomba, saya membimbing
-                                junior (seperti Sifa dan Nanas) sebagai mentor senior (<em>aa</em>) Jurnalistik, merancang simulasi jaringan
-                                di Cisco Packet Tracer, terlibat dalam produksi drama Ramayana XII 3 (prajurit &amp; tata suara/efek),
-                                mengembangkan motion graphics berbasis HTML/CSS/JS, serta aktif di esports sekolah dan live streaming Mobile Legends (<em>KING ADNAN</em>).
+                                <strong>Top 10 Lomba Video Konten Literasi Kota Banjar</strong>. Di luar lomba, saya berperan
+                                sebagai mentor senior Jurnalistik, merancang simulasi jaringan di Cisco Packet Tracer, terlibat dalam
+                                produksi panggung dan tata suara pementasan teater sekolah, mengembangkan motion graphics berbasis
+                                HTML/CSS/JS, serta aktif di tim esports sekolah dan pengelolaan siaran langsung digital.
                             </p>
                         </div>
                     </article>
@@ -197,8 +219,8 @@
                         <div class="timeline-content">
                             <h2 class="timeline-title">Menuju Pendidikan Tinggi &amp; Guru Informatika</h2>
                             <p class="timeline-text">
-                                Fokus berikutnya adalah menembus <strong>Teknik Informatika UNSIL</strong> atau
-                                <strong>Pendidikan Ilmu Komputer / Informatika UPI</strong>. Saya bercita-cita menjadi
+                                Fokus berikutnya adalah menembus target utama di <strong>Pendidikan Ilmu Komputer UPI</strong>,
+                                dengan <strong>Teknik Informatika UNSIL</strong> sebagai pilihan strategis kedua. Saya bercita-cita menjadi
                                 <strong>guru Informatika SMA</strong> yang tidak hanya mengajarkan teori, tetapi juga menumbuhkan
                                 budaya bereksperimen, membangun karya nyata, dan berpikir kritis pada siswa.
                             </p>

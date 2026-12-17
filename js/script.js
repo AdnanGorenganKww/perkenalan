@@ -57,8 +57,37 @@ const initPageTransition = () => {
     });
 };
 
-/* ===== 2. SMOOTH SCROLL (LENIS) & INTERNAL ANCHORS ===== */
+/* ===== 2. SMOOTH SCROLL (LENIS), FRAME COORDINATOR & INTERNAL ANCHORS ===== */
+window.App.scrollSubscribers = new Set();
+window.App.frameSubscribers = new Set();
+window.App.getScrollY = () => (
+    window.App.lenis && typeof window.App.lenis.scroll === 'number'
+        ? window.App.lenis.scroll
+        : window.scrollY
+);
+window.App.getScrollVelocity = () => (
+    window.App.lenis && Number.isFinite(window.App.lenis.velocity)
+        ? window.App.lenis.velocity
+        : 0
+);
+window.App.onScrollSync = (fn) => {
+    window.App.scrollSubscribers.add(fn);
+    return () => window.App.scrollSubscribers.delete(fn);
+};
+window.App.onFrameSync = (fn) => {
+    window.App.frameSubscribers.add(fn);
+    return () => window.App.frameSubscribers.delete(fn);
+};
+
 const initSmoothScroll = () => {
+    const notifyScroll = (scrollY, velocity = 0, force = false) => {
+        window.App.scrollSubscribers.forEach((fn) => fn(scrollY, velocity, force));
+    };
+
+    window.App.emitScrollNow = (force = true) => {
+        notifyScroll(window.App.getScrollY(), window.App.getScrollVelocity(), force);
+    };
+
     if (!prefersReducedMotion && typeof Lenis !== 'undefined') {
         const lenis = new Lenis({
             duration: 1.15,
@@ -67,13 +96,42 @@ const initSmoothScroll = () => {
         });
 
         window.App.lenis = lenis;
+        let lastY = lenis.scroll || window.scrollY;
 
         const raf = (time) => {
             lenis.raf(time);
+            const currentY = window.App.getScrollY();
+            const velocity = window.App.getScrollVelocity();
+
+            if (Math.abs(currentY - lastY) > 0.04) {
+                lastY = currentY;
+                notifyScroll(currentY, velocity, false);
+            }
+
+            window.App.frameSubscribers.forEach((fn) => fn(currentY, velocity, time));
             window.requestAnimationFrame(raf);
         };
 
         window.requestAnimationFrame(raf);
+    } else {
+        let ticking = false;
+        let lastY = window.scrollY;
+
+        const runFallback = () => {
+            ticking = false;
+            const currentY = window.scrollY;
+            const velocity = currentY - lastY;
+            lastY = currentY;
+            notifyScroll(currentY, velocity, false);
+            window.App.frameSubscribers.forEach((fn) => fn(currentY, velocity, performance.now()));
+        };
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(runFallback);
+            }
+        }, { passive: true });
     }
 
     document.addEventListener('click', (event) => {
@@ -100,9 +158,7 @@ const initHeaderAndProgress = () => {
     const header = document.getElementById('site-header');
     const progressBar = document.getElementById('scroll-progress');
 
-    const updateOnScroll = () => {
-        const scrollY = window.scrollY;
-
+    const updateOnScroll = (scrollY = window.App.getScrollY()) => {
         if (header) {
             header.classList.toggle('scrolled', scrollY > 24);
         }
@@ -115,8 +171,8 @@ const initHeaderAndProgress = () => {
     };
 
     updateOnScroll();
-    window.addEventListener('scroll', updateOnScroll, { passive: true });
-    window.addEventListener('resize', updateOnScroll, { passive: true });
+    window.App.onScrollSync(updateOnScroll);
+    window.addEventListener('resize', () => updateOnScroll(), { passive: true });
 };
 
 /* ===== 4. ACCESSIBLE MOBILE MENU ===== */
@@ -259,7 +315,7 @@ const initTimelineProgress = () => {
     };
 
     updateTimeline();
-    window.addEventListener('scroll', updateTimeline, { passive: true });
+    window.App.onScrollSync(() => updateTimeline());
     window.addEventListener('resize', updateTimeline, { passive: true });
 };
 
@@ -298,6 +354,13 @@ const initWorksFilter = () => {
         if (status) {
             status.textContent = `Menampilkan ${visibleCount} dari ${cards.length} karya`;
         }
+
+        if (typeof window.App.refreshParallax === 'function') {
+            window.App.refreshParallax();
+            window.requestAnimationFrame(() => window.App.refreshParallax());
+        } else if (typeof window.App.emitScrollNow === 'function') {
+            window.App.emitScrollNow(true);
+        }
     };
 
     buttons.forEach((button) => {
@@ -307,45 +370,198 @@ const initWorksFilter = () => {
     });
 };
 
-/* ===== 9. SUBTLE DECORATIVE PARALLAX (DESKTOP ONLY) ===== */
-const initSubtleParallax = () => {
-    if (prefersReducedMotion) return;
+/* ===== 9. ATMOSPHERIC DEPTH PARALLAX ENGINE ===== */
+const initAtmosphericParallax = () => {
+    const stageItems = [...document.querySelectorAll('.atmo-item, [data-atmo-depth]')];
+    const localItems = [...document.querySelectorAll('[data-parallax], [data-parallax-local]')];
 
-    const elements = [...document.querySelectorAll('[data-parallax]')];
-    if (!elements.length) return;
+    if (!stageItems.length && !localItems.length) return;
 
-    let ticking = false;
+    const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+    const toNumber = (value, fallback = 0) => {
+        const parsed = Number(value);
+        return Number.isFinite(parsed) ? parsed : fallback;
+    };
 
-    const updateParallax = () => {
-        ticking = false;
-        if (window.innerWidth < 960) {
-            elements.forEach((el) => {
-                el.style.transform = '';
-            });
-            return;
-        }
-
-        const viewportCenter = window.innerHeight / 2;
-        elements.forEach((el) => {
-            const strength = Number(el.dataset.parallax) || 10;
-            const rect = el.getBoundingClientRect();
-            const elCenter = rect.top + rect.height / 2;
-            const normalized = Math.max(-1, Math.min(1, (elCenter - viewportCenter) / window.innerHeight));
-            const offsetY = (normalized * strength).toFixed(2);
-            el.style.transform = `translate3d(0, ${offsetY}px, 0)`;
+    if (prefersReducedMotion) {
+        stageItems.forEach((el) => {
+            if (el.dataset.atmoPhase === 'morning') el.style.opacity = '0.72';
+            else if (el.dataset.atmoPhase === 'dusk') el.style.opacity = '0.22';
+            else el.style.transform = '';
         });
+        localItems.forEach((el) => {
+            el.style.transform = '';
+        });
+        return;
+    }
+
+    const stageConfigs = stageItems.map((el) => ({
+        el,
+        phase: el.dataset.atmoPhase || '',
+        depth: toNumber(el.dataset.atmoDepth, 0.12),
+        driftX: toNumber(el.dataset.atmoDriftX, 0),
+        driftY: toNumber(el.dataset.atmoDriftY, 0),
+        rotate: toNumber(el.dataset.atmoRotate, 0),
+        scale: toNumber(el.dataset.atmoScale, 0),
+        velDir: toNumber(el.dataset.atmoVelDir, 1)
+    }));
+
+    const localConfigs = localItems.map((el) => ({
+        el,
+        strength: toNumber(el.dataset.parallax || el.dataset.parallaxLocal, 10),
+        rotate: toNumber(el.dataset.parallaxRotate, 0.8),
+        docCenterY: 0
+    }));
+
+    const metrics = {
+        viewportW: window.innerWidth,
+        viewportH: window.innerHeight,
+        maxScroll: 1,
+        amp: 1,
+        allowVelocity: true,
+        allowLocal: true
     };
 
-    const requestTick = () => {
-        if (!ticking) {
-            ticking = true;
-            window.requestAnimationFrame(updateParallax);
+    let currentVel = 0;
+    let lastRenderedY = -1;
+    let lastRenderedVel = -999;
+
+    const computeAmp = (width) => {
+        if (width >= 1024) return 1;
+        if (width >= 769) return 0.6;
+        return 0.34;
+    };
+
+    const render = (scrollY, targetVel, force = false) => {
+        currentVel += (clamp(targetVel, -32, 32) - currentVel) * 0.14;
+        if (Math.abs(currentVel) < 0.03) currentVel = 0;
+
+        const scrollMoved = Math.abs(scrollY - lastRenderedY) > 0.05;
+        const velMoved = Math.abs(currentVel - lastRenderedVel) > 0.04;
+        if (!force && !scrollMoved && !velMoved) return;
+
+        lastRenderedY = scrollY;
+        lastRenderedVel = currentVel;
+
+        const progress = metrics.maxScroll > 0
+            ? clamp(scrollY / metrics.maxScroll, 0, 1)
+            : 0;
+        const amp = metrics.amp;
+        const velFactor = metrics.allowVelocity ? currentVel : 0;
+
+        for (let i = 0; i < stageConfigs.length; i += 1) {
+            const item = stageConfigs[i];
+
+            if (item.phase === 'morning') {
+                item.el.style.opacity = (0.92 - progress * 0.62).toFixed(3);
+                continue;
+            }
+            if (item.phase === 'dusk') {
+                item.el.style.opacity = (progress * 0.85).toFixed(3);
+                continue;
+            }
+
+            const tx = (item.driftX * progress * amp) + (velFactor * item.depth * item.velDir * 0.32);
+            const ty = (item.driftY * progress * amp) + (velFactor * item.depth * -0.95);
+            const rot = item.rotate * progress * amp;
+            const sc = 1 + (item.scale * progress * amp);
+
+            item.el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        }
+
+        for (let i = 0; i < localConfigs.length; i += 1) {
+            const local = localConfigs[i];
+            if (!metrics.allowLocal) {
+                local.el.style.transform = '';
+                continue;
+            }
+
+            const distFromCenter = local.docCenterY - scrollY - metrics.viewportH * 0.5;
+            const normalized = clamp(distFromCenter / Math.max(metrics.viewportH, 1), -1, 1);
+            const ty = normalized * local.strength * amp * 1.35;
+            const tx = normalized * local.strength * 0.24 * amp;
+            const rot = normalized * local.rotate * amp;
+
+            local.el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg)`;
         }
     };
 
-    updateParallax();
-    window.addEventListener('scroll', requestTick, { passive: true });
-    window.addEventListener('resize', requestTick, { passive: true });
+    const measureMetrics = () => {
+        const scrollY = window.App.getScrollY();
+        metrics.viewportW = window.innerWidth;
+        metrics.viewportH = window.innerHeight;
+        metrics.maxScroll = Math.max(1, document.documentElement.scrollHeight - metrics.viewportH);
+        metrics.amp = computeAmp(metrics.viewportW);
+        metrics.allowVelocity = metrics.viewportW >= 1024;
+        metrics.allowLocal = metrics.viewportW >= 768;
+
+        for (let i = 0; i < localConfigs.length; i += 1) {
+            const local = localConfigs[i];
+            const prevTransform = local.el.style.transform;
+            local.el.style.transform = '';
+            const rect = local.el.getBoundingClientRect();
+            local.docCenterY = rect.top + scrollY + rect.height / 2;
+            local.el.style.transform = prevTransform;
+        }
+
+        render(scrollY, 0, true);
+    };
+
+    window.App.refreshParallax = () => {
+        measureMetrics();
+        if (typeof window.App.emitScrollNow === 'function') {
+            window.App.emitScrollNow(true);
+        }
+    };
+
+    measureMetrics();
+
+    if (window.App.lenis) {
+        window.App.onFrameSync((scrollY, velocity) => {
+            render(scrollY, velocity, false);
+        });
+    } else {
+        let settlingId = 0;
+
+        const settleVelocity = () => {
+            settlingId = 0;
+            render(window.App.getScrollY(), 0, false);
+            if (Math.abs(currentVel) > 0.04) {
+                settlingId = window.requestAnimationFrame(settleVelocity);
+            }
+        };
+
+        window.App.onScrollSync((scrollY, velocity) => {
+            render(scrollY, velocity, true);
+            if (!settlingId && metrics.allowVelocity) {
+                settlingId = window.requestAnimationFrame(settleVelocity);
+            }
+        });
+    }
+
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(measureMetrics, 80);
+    }, { passive: true });
+
+    window.addEventListener('load', measureMetrics, { once: true });
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(measureMetrics);
+    }
+
+    if (typeof ResizeObserver !== 'undefined') {
+        let bodyResizeFrame = 0;
+        const bodyObserver = new ResizeObserver(() => {
+            if (!bodyResizeFrame) {
+                bodyResizeFrame = window.requestAnimationFrame(() => {
+                    bodyResizeFrame = 0;
+                    measureMetrics();
+                });
+            }
+        });
+        bodyObserver.observe(document.body);
+    }
 };
 
 /* ===== BOOTSTRAP ===== */
@@ -358,5 +574,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollReveal();
     initTimelineProgress();
     initWorksFilter();
-    initSubtleParallax();
+    initAtmosphericParallax();
 });

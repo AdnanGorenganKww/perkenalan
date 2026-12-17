@@ -68,6 +68,32 @@
     --z-header: 100;
     --z-progress: 120;
     --z-overlay: 999;
+
+    /* Atmospheric Depth Parallax Tokens */
+    --z-atmo: 0;
+
+    /* Layer 0 — Sky Wash (Morning Mist → Warm Mineral Dusk) */
+    --atmo-sky-morning-a: rgba(233, 241, 241, 0.78);
+    --atmo-sky-morning-b: rgba(220, 230, 231, 0.44);
+    --atmo-sky-dusk-a: rgba(241, 233, 220, 0.72);
+    --atmo-sky-dusk-b: rgba(233, 222, 201, 0.42);
+
+    /* Layer 1 — Far Horizon (Desaturated, Hazy, Static Subtle Blur) */
+    --atmo-far-fill: #C7D3D1;
+    --atmo-far-warm: #D9D2C4;
+    --atmo-far-line: rgba(125, 147, 150, 0.28);
+    --atmo-far-blur: 1.2px;
+
+    /* Layer 2 — Mid Mineral Strata (Balanced Contrast, Clean Edges) */
+    --atmo-mid-sage: #8EA197;
+    --atmo-mid-teal: #6E8A94;
+    --atmo-mid-ochre: #C3A982;
+
+    /* Layer 3 — Near Foreground Fragments (Rich, Sharp, Crisp Accent) */
+    --atmo-near-pine: #365A58;
+    --atmo-near-terracotta: #B6674F;
+    --atmo-near-ink: #274046;
+    --atmo-near-amber: #9E7727;
 }
 
 /* ===== RESET & BASE ===== */
@@ -96,6 +122,11 @@ body {
 
 body.menu-open {
     overflow: hidden;
+}
+
+main {
+    position: relative;
+    z-index: var(--z-normal);
 }
 
 h1,
@@ -199,6 +230,12 @@ body.is-leaving .page-transition {
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom-color: var(--color-border);
+}
+
+body.menu-open .site-header.scrolled {
+    background-color: var(--color-bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 
 .header-container {
@@ -575,8 +612,7 @@ body.is-leaving .page-transition {
     flex-direction: column;
     justify-content: center;
     background:
-        radial-gradient(ellipse at 86% 18%, rgba(197, 155, 67, 0.08), transparent 36%),
-        radial-gradient(ellipse at 10% 82%, rgba(217, 131, 113, 0.07), transparent 34%);
+        radial-gradient(ellipse at 86% 18%, rgba(197, 155, 67, 0.045), transparent 38%);
 }
 
 .hero-container {
@@ -735,6 +771,7 @@ body.is-leaving .page-transition {
     background: linear-gradient(155deg, rgba(197, 155, 67, 0.08), transparent 60%);
     pointer-events: none;
     z-index: 0;
+    will-change: transform;
 }
 
 .portrait-corner {
@@ -1205,6 +1242,8 @@ body.loaded .hero-photo {
 
 /* ===== FOOTER ===== */
 .site-footer {
+    position: relative;
+    z-index: var(--z-normal);
     background-color: var(--color-bg-alt);
     padding: var(--space-6) 0;
     border-top: 1px solid var(--color-border);
@@ -1486,8 +1525,7 @@ body.loaded .hero-photo {
     align-items: center;
     padding: calc(var(--space-16) + var(--space-5)) var(--space-5) var(--space-12);
     background:
-        radial-gradient(ellipse at 82% 24%, rgba(197, 155, 67, 0.1), transparent 36%),
-        radial-gradient(ellipse at 10% 82%, var(--color-accent-wash), transparent 30%);
+        radial-gradient(ellipse at 82% 24%, rgba(197, 155, 67, 0.05), transparent 38%);
 }
 
 .works-hero-inner {
@@ -1502,6 +1540,8 @@ body.loaded .hero-photo {
 
 .works-hero-copy {
     max-width: 780px;
+    position: relative;
+    z-index: 1;
 }
 
 .works-title {
@@ -1551,6 +1591,7 @@ body.loaded .hero-photo {
     display: grid;
     place-items: center;
     z-index: 0;
+    will-change: transform;
 }
 
 .hero-art-orbit {
@@ -2210,6 +2251,208 @@ body.loaded .hero-photo {
     color: var(--color-accent-gold-deep);
 }
 
+/* ===== ATMOSPHERIC DEPTH PARALLAX STAGE ===== */
+.atmo-stage {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-atmo);
+    overflow: hidden;
+    pointer-events: none;
+    contain: layout paint style;
+}
+
+.atmo-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.atmo-layer--sky { z-index: 0; }
+.atmo-layer--far { z-index: 1; filter: blur(var(--atmo-far-blur)); }
+.atmo-layer--mid { z-index: 2; }
+.atmo-layer--near { z-index: 3; }
+
+.atmo-item {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform;
+    backface-visibility: hidden;
+    transform: translate3d(0, 0, 0);
+}
+
+.atmo-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.atmo-wash {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: opacity;
+}
+
+.atmo-wash--morning {
+    opacity: 0.92;
+    background:
+        radial-gradient(ellipse 72% 58% at 14% 12%, var(--atmo-sky-morning-a), transparent 68%),
+        radial-gradient(ellipse 64% 52% at 88% 24%, var(--atmo-sky-morning-b), transparent 66%);
+}
+
+.atmo-wash--dusk {
+    opacity: 0;
+    background:
+        radial-gradient(ellipse 78% 62% at 84% 78%, var(--atmo-sky-dusk-a), transparent 68%),
+        radial-gradient(ellipse 66% 54% at 16% 86%, var(--atmo-sky-dusk-b), transparent 64%);
+}
+
+.atmo-horizon-far {
+    left: -6vw;
+    right: -6vw;
+    bottom: -7vh;
+    height: 44vh;
+    min-height: 250px;
+    max-height: 460px;
+    opacity: 0.34;
+    transform-origin: center bottom;
+}
+
+.atmo-horizon-warm {
+    left: -8vw;
+    right: -4vw;
+    bottom: -10vh;
+    height: 36vh;
+    min-height: 210px;
+    max-height: 380px;
+    opacity: 0.36;
+    transform-origin: center bottom;
+}
+
+.atmo-arc-far {
+    top: -16vh;
+    right: -14vw;
+    width: clamp(420px, 52vw, 780px);
+    aspect-ratio: 1 / 1;
+    opacity: 0.56;
+    transform-origin: center center;
+}
+
+.atmo-flank-left {
+    top: 18vh;
+    left: -7vw;
+    width: clamp(190px, 21vw, 330px);
+    aspect-ratio: 3 / 5;
+    opacity: 0.25;
+    transform-origin: left center;
+}
+
+.atmo-flank-right {
+    top: 28vh;
+    right: -6vw;
+    width: clamp(180px, 20vw, 320px);
+    aspect-ratio: 3 / 5;
+    opacity: 0.24;
+    transform-origin: right center;
+}
+
+.atmo-flank-low-left {
+    bottom: -8vh;
+    left: -4vw;
+    width: clamp(230px, 28vw, 430px);
+    aspect-ratio: 5 / 3;
+    opacity: 0.26;
+    transform-origin: left bottom;
+}
+
+.atmo-flank-low-right {
+    bottom: -6vh;
+    right: -5vw;
+    width: clamp(220px, 26vw, 410px);
+    aspect-ratio: 5 / 3;
+    opacity: 0.22;
+    transform-origin: right bottom;
+}
+
+.atmo-shard-top-right {
+    top: 10vh;
+    right: -2.2vw;
+    width: clamp(110px, 12vw, 195px);
+    aspect-ratio: 1 / 1.15;
+    opacity: 0.34;
+    transform-origin: right top;
+}
+
+.atmo-shard-mid-left {
+    top: 52vh;
+    left: -2.6vw;
+    width: clamp(100px, 11vw, 175px);
+    aspect-ratio: 1 / 1.3;
+    opacity: 0.32;
+    transform-origin: left center;
+}
+
+.atmo-shard-bottom-left {
+    bottom: -4vh;
+    left: -2vw;
+    width: clamp(140px, 16vw, 250px);
+    aspect-ratio: 4 / 3;
+    opacity: 0.32;
+    transform-origin: left bottom;
+}
+
+.atmo-shard-bottom-right {
+    bottom: -3vh;
+    right: -1.8vw;
+    width: clamp(135px, 15vw, 240px);
+    aspect-ratio: 4 / 3;
+    opacity: 0.34;
+    transform-origin: right bottom;
+}
+
+.atmo-reticle {
+    top: 22vh;
+    left: 2.2vw;
+    width: 68px;
+    height: 68px;
+    opacity: 0.42;
+    color: var(--atmo-near-ink);
+}
+
+body[data-atmo-scene="home"] .atmo-arc-far { opacity: 0.58; }
+
+body[data-atmo-scene="journey"] {
+    --atmo-sky-morning-a: rgba(226, 236, 233, 0.8);
+    --atmo-sky-dusk-a: rgba(238, 226, 208, 0.78);
+}
+
+body[data-atmo-scene="journey"] .atmo-horizon-far {
+    bottom: -5vh;
+    opacity: 0.38;
+}
+
+body[data-atmo-scene="journey"] .atmo-flank-right {
+    top: 18vh;
+    opacity: 0.28;
+}
+
+body[data-atmo-scene="works"] {
+    --atmo-sky-morning-a: rgba(228, 236, 240, 0.76);
+    --atmo-sky-dusk-a: rgba(236, 226, 214, 0.74);
+}
+
+body[data-atmo-scene="works"] .atmo-arc-far {
+    top: -12vh;
+    right: -18vw;
+    opacity: 0.62;
+}
+
+body[data-atmo-scene="works"] .atmo-shard-top-right {
+    top: 14vh;
+    opacity: 0.38;
+}
+
 /* ===== ANIMATION STATES ===== */
 .stagger-element {
     opacity: 0;
@@ -2282,8 +2525,19 @@ button:focus-visible {
         filter: none !important;
     }
 
-    .hero-photo {
+    .hero-photo,
+    .atmo-item,
+    [data-parallax],
+    [data-parallax-local] {
         transform: none !important;
+    }
+
+    .atmo-wash--morning {
+        opacity: 0.72 !important;
+    }
+
+    .atmo-wash--dusk {
+        opacity: 0.22 !important;
     }
 }
 
@@ -2430,5 +2684,79 @@ button:focus-visible {
     .social-links {
         flex-wrap: wrap;
         gap: var(--space-4);
+    }
+}
+
+/* ===== ATMOSPHERIC PARALLAX RESPONSIVE TUNING ===== */
+@media (max-width: 1024px) {
+    .atmo-flank-left {
+        left: -10vw;
+        opacity: 0.2;
+    }
+
+    .atmo-flank-right {
+        right: -9vw;
+        opacity: 0.19;
+    }
+
+    .atmo-shard-mid-left {
+        left: -4.5vw;
+        opacity: 0.24;
+    }
+
+    .atmo-shard-top-right {
+        right: -3.5vw;
+        opacity: 0.26;
+    }
+
+    .atmo-reticle {
+        opacity: 0.24;
+    }
+}
+
+@media (max-width: 768px) {
+    .atmo-layer--far {
+        filter: none;
+    }
+
+    .atmo-mobile-hide {
+        display: none;
+    }
+
+    .atmo-horizon-far {
+        left: -16vw;
+        right: -16vw;
+        height: 30vh;
+        min-height: 180px;
+        opacity: 0.26;
+    }
+
+    .atmo-horizon-warm {
+        left: -18vw;
+        right: -12vw;
+        height: 24vh;
+        min-height: 150px;
+        opacity: 0.28;
+    }
+
+    .atmo-arc-far {
+        top: -10vh;
+        right: -32vw;
+        width: 340px;
+        opacity: 0.36;
+    }
+
+    .atmo-shard-bottom-left {
+        bottom: -2vh;
+        left: -8vw;
+        width: 135px;
+        opacity: 0.22;
+    }
+
+    .atmo-shard-bottom-right {
+        bottom: -2vh;
+        right: -8vw;
+        width: 130px;
+        opacity: 0.24;
     }
 }
